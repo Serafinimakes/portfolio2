@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dan Serafini — 3D Portfolio</title>
+  <style>
+    :root{--bg:#0d0f12;--card:#111214;--muted:#9aa6af;--accent:#00bfff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.4;background:var(--bg);color:#e7eef6}
+    header{padding:40px 20px 28px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:32px;color:var(--accent)}
+    p.lead{margin:8px 0 0;color:var(--muted)}
+
+    nav{display:flex;justify-content:center;gap:18px;padding:12px 0;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-bottom:1px solid rgba(255,255,255,0.03)}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    main{max-width:1100px;margin:28px auto;padding:0 18px}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+
+    .portfolio-item{background:var(--card);border:1px solid rgba(255,255,255,0.03);padding:14px;border-radius:10px;overflow:hidden}
+    .project-gallery{display:flex;gap:10px;align-items:flex-start}
+    .project-gallery img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .project-gallery .main{flex:2;min-width:0}
+    .project-gallery .side{flex:1;display:flex;flex-direction:column;gap:10px}
+    .project-gallery .side img{height:100%;object-fit:cover}
+
+    .portfolio-item h3{margin:12px 0 6px;font-size:18px;color:#fff}
+    .portfolio-item p{margin:0;color:var(--muted)}
+
+    /* about/contact */
+    .about,.contact{background:var(--card);border-radius:10px;padding:18px;border:1px solid rgba(255,255,255,0.03);margin-top:18px}
+
+    .contact form{display:flex;flex-direction:column;gap:10px}
+    .contact input,.contact textarea{background:#0b0c0d;border:1px solid rgba(255,255,255,0.03);padding:10px;border-radius:6px;color:#e7eef6}
+    .contact button{background:var(--accent);border:none;padding:10px;border-radius:6px;color:#052127;font-weight:700;cursor:pointer}
+
+    footer{text-align:center;padding:18px;color:var(--muted);font-size:13px;margin-top:26px}
+
+    @media (max-width:720px){.project-gallery{flex-direction:column}.project-gallery .side{flex-direction:row}.project-gallery .side img{width:50%}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dan Serafini</h1>
+    <p class="lead">Engineering · Fabrication · 3D Printing</p>
+  </header>
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <h2 style="color:var(--muted);margin:0 0 12px">Portfolio</h2>
+      <div class="portfolio-grid">
+
+        <!-- Project 1 -->
+        <article class="portfolio-item">
+          <div class="project-gallery">
+            <div class="main"><img src="images/project1a.png" alt="CAD render of custom motorcycle part" loading="lazy"></div>
+            <div class="side">
+              <img src="images/project1b.png" alt="Installed 3D printed part on motorcycle control switch" loading="lazy">
+            </div>
+          </div>
+          <h3>Switch Housing — Replacement</h3>
+          <p>Custom 3D printed motorcycle switch designed in CAD and printed in PLA.</p>
+        </article>
+
+        <!-- Project 2 with two images -->
+        <article class="portfolio-item">
+          <div class="project-gallery">
+            <div class="main"><img src="images/project2a.png" alt="Functional prototype enclosure" loading="lazy"></div>
+            <div class="side">
+              <img src="images/project2b.png" alt="Additional view of prototype enclosure" loading="lazy">
+            </div>
+          </div>
+          <h3>Glassware Travel Case — Prototype</h3>
+          <p>Prototype for glassware travel case, printed in PLA with snap-fit features and internal slots for glassware.</p>
+        </article>
+
+        <!-- Project 3 with two images -->
+        <article class="portfolio-item">
+          <div class="project-gallery">
+            <div class="main"><img src="images/project3a.png" alt="Tool holder printed in carbon fiber nylon" loading="lazy"></div>
+            <div class="side">
+              <img src="images/project3b.png" alt="Alternate angle of tool holder" loading="lazy">
+            </div>
+          </div>
+          <h3>pH probe calibration tool</h3>
+          <p>Precision tool holder with threaded adapter for threaded sample cell printed in PLA used for a safer calibration procedure in process water applications.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <h2 style="margin-top:0">About Me</h2>
+      <p>I’m a Field Engineer with hands-on experience troubleshooting electromechanical systems, fabricating parts, and iterating prototypes. My projects combine CAD design, 3D printing, and practical assembly work — especially in practical tool designs.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h2 style="margin-top:0">Contact</h2>
+      <form action="https://formspree.io/f/xqalwznz" method="POST">
+        <label>Your email:
+          <input type="email" name="email">
+        </label>
+        <label>Your message:
+          <textarea name="message"></textarea>
+        </label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Dan Serafini — Built for 3D projects
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
